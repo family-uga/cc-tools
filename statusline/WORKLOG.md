@@ -79,3 +79,28 @@ Outcome: not possible. The line stays on its own row directly above the mode ind
   - `README.md`: usage and install
   - `PLAN.md`: design
   - `WORKLOG.md`: this file
+
+### 8. Follow-up request: add context usage
+
+- **Request:** show context-window usage, like `/context` (112.1k / 1m, 11%), in the status line.
+- **Research:** <https://code.claude.com/docs/en/statusline> documents the `context_window` object on stdin:
+  - `used_percentage` and `remaining_percentage`, which can be `null` early in a session
+  - `total_input_tokens`
+  - `context_window_size`
+  - `current_usage`
+
+  The docs recommend `used_percentage` as the simplest accurate value. It counts input tokens only, so it can read slightly lower than `/context`, which also estimates messages sent since the last response.
+- **Change:** new segment after the cost, e.g. `ctx 11% 112k/1M`:
+  - Blue below 70%, yellow from 70%, red from 90%.
+  - The token detail is dimmed.
+  - Shows `ctx --` when the value is `null` or missing.
+- **Tests** (checked with `cat -v`):
+
+  | Input | Output |
+  |---|---|
+  | full sample | `$1.23 │ ctx 11% 112k/1M │ 5h 42% ↻2h12m │ wk 17% ↻3d11h` |
+  | 75% of 200k | yellow `ctx 75% 150k/200k` |
+  | 93% of 200k | red `ctx 93% 186k/200k` |
+  | `null`, `{}`, invalid JSON | `ctx --`, no crash |
+- **Installed:** copied the script to `~/.claude/statusline.py`. The settings entry was unchanged and already points there.
+- **Docs:** updated README and PLAN. The context segment was removed from PLAN's out-of-scope list.

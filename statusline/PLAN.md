@@ -5,8 +5,9 @@
 Always see, at a glance in the Claude Code UI:
 
 1. The current session's cost
-2. Usage of the 5-hour rate-limit window
-3. Usage of the weekly (7-day) rate-limit window
+2. Context-window usage (added 2026-11-21, see the follow-up step below)
+3. Usage of the 5-hour rate-limit window
+4. Usage of the weekly (7-day) rate-limit window
 
 Each one gets its own color so they're easy to tell apart.
 
@@ -41,7 +42,6 @@ The fields this feature uses:
 ## Out of scope (possible follow-ups)
 
 - Turning a percentage red or yellow as it approaches 100%
-- Context-window usage percentage
 - Model name, git branch, working directory
 - Putting the line on the same row as the permission-mode indicator. Claude Code doesn't support this.
 
@@ -53,3 +53,4 @@ The fields this feature uses:
 4. Test with sample JSON, both full and empty.
 5. Look into placing the line beside the permission-mode indicator.
 6. Package it into this repo with an installer, README, plan, and worklog.
+7. Follow-up: add a context-window segment, `ctx 11% 112k/1M`. It reads `context_window.used_percentage`, `total_input_tokens` and `context_window_size`. Blue normally, yellow at 70% or more, red at 90% or more. Shows `--` before the first response.
